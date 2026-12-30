@@ -1,0 +1,649 @@
+/* ==========================================================================
+   Counter poster — A4 portrait (210 × 297 mm), bilingual.
+   Screen: scaled preview on an iris stage. Print / PDF: exactly one A4 page.
+   Visual language: pastel watercolor washes, violet ink, sky→indigo→pink band.
+   ========================================================================== */
+
+/* ---------- Screen toolbar ------------------------------------------------ */
+.poster-toolbar {
+  padding: clamp(26px, 3.4vw, 40px) 0 clamp(22px, 2.6vw, 30px);
+}
+.poster-toolbar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--violet-deep);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.poster-toolbar__back:hover { color: var(--violet-ink); }
+.poster-toolbar .eyebrow { margin-top: 22px; }
+.poster-toolbar__title {
+  max-width: 21ch;
+  margin-top: 12px;
+  font-size: clamp(31px, 3.6vw, 44px);
+}
+.poster-toolbar__lede {
+  max-width: 68ch;
+  margin-top: 12px;
+  color: var(--heather);
+  font-size: 16.5px;
+  line-height: 1.64;
+  letter-spacing: 0.015em;
+}
+.poster-toolbar__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.poster-toolbar__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  max-width: 76ch;
+  margin-top: 14px;
+  color: var(--overcast);
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.018em;
+}
+.poster-toolbar__note svg { flex: none; margin-top: 3px; color: var(--violet-deep); }
+
+/* ---------- Screen stage -------------------------------------------------- */
+.poster-stage {
+  padding: 36px 16px 48px;
+  border-block: 1px solid var(--lavender);
+  background:
+    radial-gradient(ellipse 46% 60% at 12% 8%, rgba(125, 211, 252, 0.28), transparent 70%),
+    radial-gradient(ellipse 46% 60% at 90% 92%, rgba(249, 168, 212, 0.26), transparent 70%),
+    linear-gradient(180deg, #eeecf9 0%, #f6f5fc 100%);
+  overflow-x: auto;
+}
+.poster-frame {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin-inline: auto;
+  border-radius: 3mm;
+  box-shadow: 0 30px 70px rgba(40, 25, 80, 0.2), 0 4px 14px rgba(40, 25, 80, 0.1);
+}
+.poster-frame .poster-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  border-radius: 2.4mm;
+}
+
+/* ---------- The A4 sheet -------------------------------------------------- */
+.poster-sheet {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 210mm;
+  height: 297mm;
+  padding: 10.5mm 12mm 0;
+  overflow: hidden;
+  background: #fffdfb;
+  color: var(--violet-ink);
+  font-family: var(--font-body);
+  font-size: 9pt;
+  font-weight: 420;
+  line-height: 1.42;
+  letter-spacing: 0.005em;
+  text-align: left;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Watercolor washes behind the content */
+.poster-sheet__wash {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.poster-sheet__wash--a {
+  top: -38mm;
+  right: -30mm;
+  width: 128mm;
+  height: 118mm;
+  background: radial-gradient(circle at 50% 50%, rgba(165, 180, 252, 0.62), rgba(249, 168, 212, 0.3) 56%, rgba(249, 168, 212, 0) 74%);
+  filter: blur(7mm);
+}
+.poster-sheet__wash--b {
+  top: 110mm;
+  left: -42mm;
+  width: 110mm;
+  height: 120mm;
+  background: radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.42), rgba(167, 243, 208, 0.24) 55%, rgba(125, 211, 252, 0) 74%);
+  filter: blur(8mm);
+}
+.poster-sheet__wash--c {
+  top: 196mm;
+  right: -36mm;
+  width: 104mm;
+  height: 90mm;
+  background: radial-gradient(circle at 50% 50%, rgba(253, 227, 207, 0.7), rgba(249, 168, 212, 0.24) 56%, rgba(253, 227, 207, 0) 76%);
+  filter: blur(7mm);
+}
+
+/* All content blocks above the washes (the washes stay absolute) */
+.poster-sheet > :not(.poster-sheet__wash) { position: relative; z-index: 1; }
+
+/* Top row */
+.poster-sheet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+}
+.poster-sheet__brand { display: flex; align-items: center; gap: 2.8mm; min-width: 0; }
+.poster-sheet__mark { flex: none; width: 11mm; height: 11mm; }
+.poster-sheet__mark svg { display: block; width: 100%; height: 100%; }
+.poster-sheet__eyebrow {
+  color: var(--violet-deep);
+  font-family: var(--font-body);
+  font-size: 6.5pt;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.poster-sheet__eyebrow[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-size: 7.4pt;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  text-transform: none;
+}
+.poster-sheet__pharmacy {
+  margin-top: 0.5mm;
+  color: var(--violet-ink);
+  font-family: var(--font-display);
+  font-size: 15.5pt;
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+}
+.poster-sheet__place {
+  flex: none;
+  padding: 1.5mm 3.4mm;
+  border: 0.3mm solid #d7d0ef;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--violet-deep);
+  font-size: 7pt;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.poster-sheet__place[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-size: 7.2pt;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+/* Headline */
+.poster-sheet__hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6mm;
+  margin-top: 6.5mm;
+}
+.poster-sheet__headline {
+  color: var(--violet-ink);
+  font-family: var(--font-display);
+  font-size: 37pt;
+  font-weight: 520;
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+.poster-sheet__headline[lang="hi"] {
+  font-family: "Noto Serif Devanagari", var(--font-display);
+  font-size: 27pt;
+  font-weight: 620;
+  line-height: 1.34;
+  letter-spacing: -0.004em;
+}
+.poster-sheet__headline-alt {
+  margin-top: 2.2mm;
+  color: var(--violet-deep);
+  font-family: var(--font-display);
+  font-size: 11.5pt;
+  font-style: italic;
+  font-weight: 480;
+  line-height: 1.3;
+  letter-spacing: -0.008em;
+}
+.poster-sheet__headline-alt[lang="hi"] {
+  font-family: "Noto Serif Devanagari", var(--font-display);
+  font-size: 10.5pt;
+  font-style: normal;
+  font-weight: 540;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* Small hand-drawn moon in the corner of the headline */
+.poster-sheet__moon {
+  position: relative;
+  flex: none;
+  width: 23mm;
+  height: 23mm;
+  margin-right: 1mm;
+  border: 0.45mm solid var(--violet-ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #fffaf0 0%, #fde8cc 48%, #f8c9b8 82%, #eeb1b7 100%);
+  box-shadow: 0 0 0 2.4mm rgba(255, 255, 255, 0.55), 0 0 0 2.8mm rgba(40, 25, 80, 0.16);
+  transform: rotate(-8deg);
+}
+.poster-sheet__moon span {
+  position: absolute;
+  display: block;
+  border: 0.3mm solid rgba(40, 25, 80, 0.36);
+  border-radius: 50%;
+  background: rgba(245, 195, 184, 0.42);
+}
+.poster-sheet__moon span:nth-child(1) { top: 30%; left: 22%; width: 5.4mm; height: 4.2mm; }
+.poster-sheet__moon span:nth-child(2) { top: 58%; left: 50%; width: 6.2mm; height: 4.6mm; }
+.poster-sheet__moon span:nth-child(3) { top: 16%; left: 58%; width: 3mm; height: 2.4mm; }
+.poster-sheet__moon::after {
+  content: "";
+  position: absolute;
+  top: -2.2mm;
+  right: -3.2mm;
+  width: 4.4mm;
+  height: 4.4mm;
+  background: var(--electric-violet);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  transform: rotate(12deg);
+}
+
+/* Labels */
+.poster-sheet__label {
+  color: var(--violet-deep);
+  font-family: var(--font-body);
+  font-size: 6.6pt;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+.poster-sheet__label[lang="hi"],
+.poster-sheet__label [lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-size: 7.4pt;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.012em;
+  text-transform: none;
+}
+.poster-sheet__label-alt { font-weight: 600; opacity: 0.82; }
+.poster-sheet__label--light { color: #ffffff; }
+.poster-sheet__label--light .poster-sheet__label-alt,
+.poster-sheet__label--light [lang="hi"] { color: #e4dcfb; }
+.poster-sheet__label--tight { margin-top: 3.4mm; }
+
+/* Scan block — sky → indigo → pink band */
+.poster-sheet__scan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 51mm;
+  gap: 5mm;
+  align-items: center;
+  margin-top: 5.5mm;
+  padding: 5.5mm 5.5mm 5.5mm 6.5mm;
+  border-radius: 6mm;
+  background:
+    radial-gradient(circle at 86% 6%, rgba(255, 255, 255, 0.5), transparent 42%),
+    linear-gradient(105deg, #7dd3fc 0%, #a5b4fc 50%, #f9a8d4 100%);
+  color: var(--violet-ink);
+}
+.poster-sheet__scan-copy { min-width: 0; }
+.poster-sheet__scan .poster-sheet__label { color: #2b2150; }
+.poster-url {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.6mm;
+  color: var(--violet-ink);
+  font-family: var(--font-body);
+  font-size: 20.5pt;
+  font-stretch: 94%;
+  font-weight: 760;
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+}
+.poster-url span { white-space: nowrap; }
+.poster-url-alt {
+  margin-top: 1.5mm;
+  color: #2b2150;
+  font-size: 7.8pt;
+  font-weight: 560;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+.poster-url-alt[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+.poster-sheet__nologin {
+  display: inline-block;
+  margin-top: 2.3mm;
+  padding: 1.25mm 3.2mm;
+  border-radius: 999px;
+  background: var(--violet-ink);
+  color: #fff;
+  font-size: 7pt;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.poster-sheet__nologin[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-size: 7.2pt;
+  font-weight: 600;
+  letter-spacing: 0.008em;
+}
+.poster-sheet__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8mm;
+  padding: 3.4mm 3.4mm 3mm;
+  border-radius: 4.5mm;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 0 0 0.25mm rgba(40, 25, 80, 0.1);
+}
+.poster-sheet__qr img { width: 40mm; height: 40mm; }
+.poster-sheet__qr p {
+  color: var(--violet-ink);
+  font-size: 7.2pt;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+}
+.poster-sheet__qr p[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.poster-sheet__qr .poster-sheet__qr-alt {
+  color: var(--heather);
+  font-family: var(--font-body);
+  font-size: 6.7pt;
+  font-weight: 480;
+  letter-spacing: 0.005em;
+}
+.poster-sheet__qr .poster-sheet__qr-alt[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-weight: 500;
+}
+
+/* Two-column detail row */
+.poster-sheet__cols {
+  display: grid;
+  grid-template-columns: 1.16fr 0.98fr;
+  gap: 4.5mm;
+  align-items: stretch;
+  margin-top: 5mm;
+}
+.poster-sheet__checks {
+  padding: 4.8mm 5.4mm 5mm;
+  border: 0.3mm solid #f1d8cb;
+  border-radius: 6mm;
+  background: linear-gradient(158deg, #fff8ef 0%, #fdece2 100%);
+}
+.poster-sheet__checks ul { display: grid; gap: 2.6mm; margin-top: 3.2mm; }
+.poster-sheet__checks li { display: flex; align-items: flex-start; gap: 2.5mm; }
+.poster-sheet__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 5.2mm;
+  height: 5.2mm;
+  margin-top: 0.25mm;
+  border-radius: 50%;
+  background: var(--electric-violet);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 6.6pt;
+  font-weight: 700;
+  line-height: 1;
+}
+.poster-sheet__check-primary {
+  color: var(--violet-ink);
+  font-family: var(--font-body);
+  font-size: 9.4pt;
+  font-weight: 620;
+  line-height: 1.3;
+  letter-spacing: -0.004em;
+}
+.poster-sheet__check-primary[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-size: 9pt;
+  font-weight: 620;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+.poster-sheet__check-alt {
+  margin-top: 0.5mm;
+  color: #584d79;
+  font-size: 7.8pt;
+  font-weight: 460;
+  line-height: 1.4;
+  letter-spacing: 0.006em;
+}
+.poster-sheet__check-alt[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-weight: 520;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.poster-sheet__identity {
+  padding: 4.8mm 5.4mm 5mm;
+  border: 0.3mm solid #d9d3f2;
+  border-radius: 6mm;
+  background: linear-gradient(158deg, #f5f3ff 0%, #ebe8fa 100%);
+}
+.poster-sheet__licences { display: grid; gap: 1.4mm; margin-top: 2.8mm; }
+.poster-sheet__licences li { display: grid; gap: 0.1mm; }
+.poster-sheet__licences span {
+  color: var(--overcast);
+  font-family: var(--font-body);
+  font-size: 6.1pt;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.poster-sheet__licences strong {
+  color: var(--violet-ink);
+  font-family: var(--font-body);
+  font-size: 8.7pt;
+  font-weight: 680;
+  line-height: 1.38;
+  letter-spacing: 0.012em;
+  white-space: nowrap;
+}
+.poster-sheet__address {
+  margin-top: 1.5mm;
+  color: #2f2650;
+  font-size: 8.4pt;
+  font-weight: 470;
+  line-height: 1.46;
+  letter-spacing: 0.006em;
+}
+
+/* Corrections block — deep violet ink panel */
+.poster-sheet__end {
+  display: flex;
+  flex-direction: column;
+  margin: 5mm -12mm 0;
+  padding: 5mm 12mm 5mm;
+  border-top: 0.3mm solid #dcd5f0;
+  background: linear-gradient(180deg, #f4f1fd 0%, #e9e4f8 100%);
+}
+.poster-sheet__call {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6mm;
+  align-items: center;
+  padding: 5mm 6mm;
+  border-radius: 6mm;
+  background:
+    radial-gradient(circle at 94% 6%, rgba(160, 43, 228, 0.55), transparent 44%),
+    linear-gradient(135deg, #2a1b55 0%, #1c1240 52%, #191034 100%);
+  color: #fff;
+}
+.poster-sheet__call-copy { min-width: 0; }
+.poster-sheet__call-text {
+  max-width: 58ch;
+  margin-top: 1.6mm;
+  color: #f6f3ff;
+  font-size: 9.4pt;
+  font-weight: 480;
+  line-height: 1.42;
+  letter-spacing: 0.008em;
+}
+.poster-sheet__call-text[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-weight: 520;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+.poster-sheet__call-text-alt {
+  max-width: 66ch;
+  margin-top: 0.9mm;
+  color: #c9c1e6;
+  font-size: 7.8pt;
+  font-weight: 430;
+  line-height: 1.42;
+  letter-spacing: 0.006em;
+}
+.poster-sheet__call-text-alt[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  line-height: 1.55;
+}
+.poster-sheet__call-phone { text-align: right; }
+.poster-sheet__call-phone a {
+  display: block;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 21.5pt;
+  font-weight: 760;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.poster-sheet__call-phone p {
+  margin-top: 0.9mm;
+  color: #efeafd;
+  font-size: 7.2pt;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+.poster-sheet__call-phone p[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-weight: 520;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.poster-sheet__call-phone .poster-sheet__call-hours-alt { color: #bcb3da; font-size: 6.8pt; }
+
+/* Legal strip */
+.poster-sheet__legal {
+  display: grid;
+  gap: 0.5mm;
+  margin-top: 3.6mm;
+  color: #4f4574;
+  font-size: 6.7pt;
+  font-weight: 460;
+  line-height: 1.45;
+  letter-spacing: 0.008em;
+}
+.poster-sheet__legal p[lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+.poster-sheet__legal p:first-child { color: var(--violet-ink); font-weight: 620; }
+.poster-sheet__version {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2mm;
+  margin-top: 1.5mm !important;
+  padding-top: 1.4mm;
+  border-top: 0.25mm dashed #cbc3e6;
+  color: #6a6190;
+  font-size: 6pt;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+.poster-sheet__version [lang="hi"] {
+  font-family: "Noto Sans Devanagari", var(--font-body);
+  font-weight: 520;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* ---------- Print / PDF --------------------------------------------------- */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  .poster-page { padding: 0 !important; background: #fff !important; }
+  .poster-toolbar { display: none !important; }
+  .poster-stage {
+    display: block !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+  .poster-frame {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .poster-frame .poster-sheet {
+    position: relative !important;
+    transform: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

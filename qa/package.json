@@ -1,0 +1,11 @@
+{
+  "name": "awadh-record-design-10-qa",
+  "private": true,
+  "description": "Local QA harness for the Awadh Hospital Pharmacy public record, design-10 (not deployed).",
+  "scripts": {
+    "test": "python3 run_qa.py"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.1"
+  }
+}

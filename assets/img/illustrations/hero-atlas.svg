@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">A watercolor moon, drifting clouds and a fox-like creature reading by a potion bottle</title>
+  <desc id="desc">A surreal hand-drawn sky in pastel violet, peach, mint and cream — a floating moon, clouds, stars, capsules and a small fox-like creature sitting beneath the moon.</desc>
+
+  <defs>
+    <filter id="wc" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="0.35"/>
+    </filter>
+    <filter id="wcFine" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.04" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="washBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+
+    <radialGradient id="gWashA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#a5b4fc" stop-opacity=".62"/>
+      <stop offset=".55" stop-color="#f9a8d4" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#f9a8d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gWashB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7dd3fc" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gMoon" cx="38%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset=".48" stop-color="#fde8cc"/>
+      <stop offset=".82" stop-color="#f8c9b8"/>
+      <stop offset="1" stop-color="#eeb1b7"/>
+    </radialGradient>
+    <linearGradient id="gCloud" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#f3efff"/>
+      <stop offset="1" stop-color="#dcd6f7"/>
+    </linearGradient>
+    <linearGradient id="gFox" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#ffd0ae"/>
+      <stop offset=".55" stop-color="#f6ad8c"/>
+      <stop offset="1" stop-color="#ee8f80"/>
+    </linearGradient>
+    <linearGradient id="gTail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9b091"/>
+      <stop offset=".58" stop-color="#f3958f"/>
+      <stop offset="1" stop-color="#c7b7fb"/>
+    </linearGradient>
+    <linearGradient id="gBottle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="gCap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a7f3d0"/>
+      <stop offset="1" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9ecd8"/>
+      <stop offset="1" stop-color="#7fd1c0"/>
+    </linearGradient>
+
+    <mask id="moonMask">
+      <rect width="1440" height="760" fill="#fff"/>
+      <circle cx="1182" cy="262" r="164" fill="#000"/>
+    </mask>
+
+    <path id="spark" d="M0-13C2.2-4 4-2.2 13 0 4 2.2 2.2 4 0 13-2.2 4-4 2.2-13 0-4-2.2-2.2-4 0-13Z"/>
+  </defs>
+
+  <!-- soft watercolor atmosphere -->
+  <ellipse cx="1080" cy="290" rx="390" ry="265" fill="url(#gWashA)" filter="url(#washBlur)"/>
+  <ellipse cx="150" cy="330" rx="250" ry="190" fill="url(#gWashB)" filter="url(#washBlur)"/>
+  <ellipse cx="870" cy="500" rx="330" ry="130" fill="#f9a8d4" opacity=".14" filter="url(#washBlur)"/>
+  <ellipse cx="1320" cy="520" rx="230" ry="160" fill="#a5b4fc" opacity=".22" filter="url(#washBlur)"/>
+
+  <!-- distant dotted orbit -->
+  <path d="M722 285C828 86 1272 62 1372 238C1452 382 1180 548 944 504" stroke="#7c3aed" stroke-opacity=".32" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 13"/>
+  <circle cx="1310" cy="128" r="5" fill="#7c3aed" opacity=".65"/>
+
+  <!-- far small clouds -->
+  <g opacity=".75" filter="url(#wcFine)">
+    <path d="M764 162c-18 0-24-20-6-27 2-16 27-20 36-7 11-12 34-4 32 13 17 1 18 21 1 21z" fill="#fff" stroke="#281950" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M1332 424c-22 0-28-23-8-31 3-19 31-23 42-8 13-14 40-5 38 15 20 1 21 24 1 24z" fill="#fff" stroke="#281950" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M1050 118c-13 0-17-14-5-19 2-12 20-14 27-5 8-9 25-3 24 10 12 0 13 14 1 14z" fill="#f3efff" stroke="#281950" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- moon halo -->
+  <circle cx="1172" cy="250" r="198" fill="#fff7e9" opacity=".45" filter="url(#softBlur)"/>
+  <circle cx="1172" cy="250" r="186" stroke="#281950" stroke-opacity=".25" stroke-width="1.8" stroke-dasharray="3 9"/>
+
+  <!-- moon -->
+  <g filter="url(#wc)">
+    <circle cx="1172" cy="250" r="154" fill="url(#gMoon)" stroke="#281950" stroke-width="2.8"/>
+    <g clip-path="circle(150px at 1172px 250px)" opacity=".62">
+      <ellipse cx="1110" cy="206" rx="74" ry="52" fill="#fff8ea" opacity=".8"/>
+      <ellipse cx="1236" cy="300" rx="88" ry="66" fill="#f2b6b8" opacity=".5"/>
+      <ellipse cx="1104" cy="336" rx="70" ry="42" fill="#f7c7bf" opacity=".45"/>
+      <ellipse cx="1248" cy="168" rx="56" ry="34" fill="#fff4de" opacity=".7"/>
+    </g>
+    <g stroke="#281950" stroke-opacity=".42" stroke-width="2" fill="#f5c3b8" fill-opacity=".28">
+      <ellipse cx="1088" cy="262" rx="26" ry="20" transform="rotate(-18 1088 262)"/>
+      <ellipse cx="1192" cy="176" rx="17" ry="12" transform="rotate(14 1192 176)"/>
+      <ellipse cx="1232" cy="332" rx="31" ry="22" transform="rotate(-12 1232 332)"/>
+      <ellipse cx="1136" cy="356" rx="12" ry="9"/>
+      <circle cx="1272" cy="238" r="8"/>
+    </g>
+    <path d="M1088 244c8-5 17-5 24 0M1178 158c5-4 11-4 16-1M1208 322c11-6 23-5 33 2" stroke="#281950" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- stars around the moon -->
+  <g>
+    <use href="#spark" x="0" y="0" transform="translate(1368 156) scale(1.35)" fill="#7c3aed"/>
+    <use href="#spark" transform="translate(1018 140) scale(.85)" fill="#a02be4"/>
+    <use href="#spark" transform="translate(1404 318) scale(.7)" fill="#f0abfc"/>
+    <use href="#spark" transform="translate(1304 68) scale(.55)" fill="#7c3aed"/>
+    <use href="#spark" transform="translate(940 230) scale(.55)" fill="#7c3aed"/>
+    <use href="#spark" transform="translate(1040 386) scale(.48)" fill="#ffffff"/>
+    <circle cx="1344" cy="226" r="5" fill="#fff" stroke="#281950" stroke-width="1.6"/>
+    <circle cx="988" cy="100" r="4" fill="#f9a8d4" stroke="#281950" stroke-width="1.6"/>
+    <circle cx="1392" cy="404" r="6" fill="#a5b4fc" stroke="#281950" stroke-width="1.6"/>
+    <path d="M1282 100l12-20 12 20M1294 80v-16M1310 112l8-14 8 14" stroke="#281950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+  </g>
+
+  <!-- floating capsule, upper left of the moon -->
+  <g transform="translate(842 156) rotate(-24)" filter="url(#wcFine)">
+    <rect x="-44" y="-20" width="88" height="40" rx="20" fill="#f5f0ff" stroke="#281950" stroke-width="2.4"/>
+    <path d="M0-20H-24a20 20 0 0 0 0 40H0z" fill="url(#gCap)" stroke="#281950" stroke-width="2.4"/>
+    <path d="M8-10c8-2 14-2 22 0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  </g>
+
+  <!-- main cloud and moon-side cloud -->
+  <g filter="url(#wc)">
+    <path d="M1010 470c34 0 44-36 14-50 10-40 62-58 94-30 24-34 90-34 110 6 38-18 86 2 88 44 34 4 42 36 16 48-86 26-228 24-322-18z" fill="url(#gCloud)" stroke="#281950" stroke-width="2.2" stroke-linejoin="round" opacity=".92"/>
+  </g>
+
+  <g filter="url(#wc)">
+    <path d="M774 474c-42 0-50-38-14-54-6-36 38-58 72-42 18-32 72-38 98-8 28-24 74-14 82 20 34-8 64 14 62 42 32 2 40 32 12 44-78 26-236 22-312-2z" fill="url(#gCloud)" stroke="#281950" stroke-width="2.6" stroke-linejoin="round"/>
+    <g opacity=".5">
+      <ellipse cx="850" cy="432" rx="78" ry="30" fill="#f9a8d4"/>
+      <ellipse cx="982" cy="454" rx="72" ry="26" fill="#a5b4fc"/>
+      <ellipse cx="802" cy="462" rx="42" ry="16" fill="#7dd3fc"/>
+    </g>
+    <path d="M796 470c52 14 152 20 214 6M910 480c22 2 42 1 60-2" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  </g>
+
+  <!-- fox creature: tail behind -->
+  <g filter="url(#wcFine)">
+    <path d="M936 444c46 28 116 14 138-40 14-34 4-68-26-82 8 24 2 48-16 66-22 22-56 26-84 18z" fill="url(#gTail)" stroke="#281950" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M1024 384c10-18 20-42 24-62 14 10 20 30 12 48-7 17-20 28-36 34z" fill="#fff7ec" opacity=".92"/>
+    <path d="M996 390c12-8 22-20 28-32M1018 406c18-6 30-18 38-34" stroke="#281950" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+  </g>
+
+  <!-- fox creature: body and head -->
+  <g filter="url(#wcFine)">
+    <!-- feet -->
+    <ellipse cx="896" cy="462" rx="24" ry="11" fill="#fff3e5" stroke="#281950" stroke-width="2.6"/>
+    <ellipse cx="940" cy="462" rx="24" ry="11" fill="#fff3e5" stroke="#281950" stroke-width="2.6"/>
+
+    <!-- body -->
+    <path d="M876 454c-16-36-8-78 22-92 26-12 58 4 64 38 6 34-10 66-42 68-18 1-34-2-44-14z" fill="url(#gFox)" stroke="#281950" stroke-width="2.8" stroke-linejoin="round"/>
+    <ellipse cx="914" cy="414" rx="26" ry="36" fill="#fff5e8"/>
+    <path d="M936 448c-10 8-24 9-36 2" stroke="#281950" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+    <!-- ears -->
+    <path d="M868 292 858 226l48 38z" fill="#f4a58a" stroke="#281950" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M875 276l-5-26 18 17z" fill="#f9a8d4"/>
+    <path d="M924 264l48-38-10 66z" fill="#f4a58a" stroke="#281950" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M935 264l24-19-5 30z" fill="#f9a8d4"/>
+
+    <!-- head -->
+    <path d="M862 300c0-32 26-52 56-52 32 0 58 22 58 52 0 26-18 54-58 54-40 0-56-28-56-54z" fill="url(#gFox)" stroke="#281950" stroke-width="2.8"/>
+    <path d="M862 300c0 26 16 54 56 54 12 0 24-2 34-8-36 4-70-10-76-46-2-22 2-36 12-50-16 10-26 28-26 50z" fill="#fff7ec" opacity=".28"/>
+
+    <!-- face mask -->
+    <ellipse cx="918" cy="334" rx="38" ry="23" fill="#fff5e8"/>
+    <path d="M904 362c0 12 6 22 14 22s14-10 14-22z" fill="#fff5e8"/>
+
+    <!-- eyes: closed, content -->
+    <path d="M878 312c7-8 17-8 24 0M930 312c7-8 17-8 24 0" stroke="#281950" stroke-width="3" stroke-linecap="round"/>
+    <path d="M874 318l-8 2M954 318l8 2" stroke="#281950" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+    <ellipse cx="874" cy="334" rx="10" ry="6" fill="#f68fa0" opacity=".42"/>
+    <ellipse cx="958" cy="334" rx="10" ry="6" fill="#f68fa0" opacity=".42"/>
+
+    <!-- nose + mouth -->
+    <path d="M910 332c4-4 12-4 16 0-1 7-5 10-8 10s-7-3-8-10z" fill="#281950"/>
+    <path d="M918 342v6m0 0c-5 6-12 6-16 2m16-2c5 6 12 6 16 2" stroke="#281950" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- arms holding a tiny potion bottle -->
+    <path d="M882 408c-10 14-8 28 6 34 10 4 20 0 26-12" fill="#f7b091" stroke="#281950" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M954 406c10 12 8 28-4 34-10 4-22 0-28-12" fill="#f7b091" stroke="#281950" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- bottle -->
+    <g transform="translate(918 420) rotate(-6)">
+      <rect x="-13" y="-20" width="26" height="40" rx="9" fill="url(#gBottle)" stroke="#281950" stroke-width="2.6"/>
+      <rect x="-7" y="-29" width="14" height="11" rx="4" fill="#c4b5fd" stroke="#281950" stroke-width="2.4"/>
+      <rect x="-9" y="-36" width="18" height="8" rx="3.5" fill="#f9c6a8" stroke="#281950" stroke-width="2.4"/>
+      <path d="M0-8C1.4-3 3-1.4 8 0 3 1.4 1.4 3 0 8-1.4 3-3 1.4-8 0-3-1.4-1.4-3 0-8Z" fill="#fff7ec"/>
+      <path d="M-7 10c5 2 9 2 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </g>
+
+  <!-- tiny floating islands below the main cloud -->
+  <g filter="url(#wcFine)">
+    <path d="M812 518l18 34 34-12-10-28z" fill="#c7b7fb" stroke="#281950" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M982 520l10 26 26-8-4-22z" fill="#f9c6a8" stroke="#281950" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M878 556l8 20 20-6-4-16z" fill="#a7f3d0" stroke="#281950" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- left-side drifting potion bottle with wings -->
+  <g transform="translate(158 268) rotate(-14)">
+    <g filter="url(#wcFine)">
+      <path d="M-38-8c-34-22-58-14-70 10 22-2 38 2 52 14M38-8c34-22 58-14 70 10-22-2-38 2-52 14" fill="#e9e4ff" stroke="#281950" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="-30" y="-34" width="60" height="92" rx="22" fill="#f6f1ff" stroke="#281950" stroke-width="2.6"/>
+      <path d="M-28-4h56v36c0 12-10 22-22 22h-12c-12 0-22-10-22-22z" fill="#c4b5fd" opacity=".85"/>
+      <rect x="-14" y="-50" width="28" height="18" rx="6" fill="#a5b4fc" stroke="#281950" stroke-width="2.4"/>
+      <rect x="-19" y="-64" width="38" height="16" rx="7" fill="#f9c6a8" stroke="#281950" stroke-width="2.4"/>
+      <path d="M0 8C3 20 7 24 19 27 7 30 3 34 0 46-3 34-7 30-19 27-7 24-3 20 0 8Z" fill="#fffaf0" stroke="#281950" stroke-width="2"/>
+      <circle cx="-12" cy="8" r="4" fill="#fff" opacity=".85"/>
+      <circle cx="12" cy="40" r="3" fill="#fff" opacity=".75"/>
+    </g>
+  </g>
+  <g>
+    <use href="#spark" transform="translate(110 160) scale(.8)" fill="#a5b4fc"/>
+    <use href="#spark" transform="translate(276 212) scale(.55)" fill="#7c3aed"/>
+    <use href="#spark" transform="translate(84 388) scale(.5)" fill="#f0abfc"/>
+    <use href="#spark" transform="translate(318 420) scale(.62)" fill="#7dd3fc"/>
+    <circle cx="290" cy="320" r="5" fill="#f9a8d4" stroke="#281950" stroke-width="1.6"/>
+    <circle cx="94" cy="190" r="4" fill="#fff" stroke="#281950" stroke-width="1.6"/>
+    <path d="M52 300c18-14 38-18 62-12M306 360c14-8 28-8 42 0" stroke="#281950" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 8"/>
+  </g>
+
+  <!-- little leaf sprig near the fox -->
+  <g transform="translate(700 430) rotate(-20)" filter="url(#wcFine)">
+    <path d="M0 56C2 28 8 8 22-12" stroke="#281950" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M6 32C-18 26-28 10-24-4c18 2 28 14 30 36zM12 12C28 4 36-10 40-26 22-22 12-10 12 12zM2 48C-20 42-34 28-36 14c20 2 34 14 38 34z" fill="url(#gLeaf)" stroke="#281950" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- foreground sparkles -->
+  <use href="#spark" transform="translate(742 610) scale(.55)" fill="#7c3aed" opacity=".7"/>
+  <use href="#spark" transform="translate(1256 584) scale(.72)" fill="#a02be4" opacity=".65"/>
+  <path d="M620 646c34-18 74-18 108 0M1120 620c40-16 82-14 122 4" stroke="#281950" stroke-opacity=".3" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10"/>
+</svg>

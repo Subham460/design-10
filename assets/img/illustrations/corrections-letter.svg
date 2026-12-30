@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">A winged envelope carrying a violet star seal</title>
+  <desc id="desc">A cream envelope with lavender watercolor wings flies in a dotted loop, a violet wax seal shining at its centre.</desc>
+  <defs>
+    <filter id="wcFine" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03 .04" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="gWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3efff"/>
+      <stop offset=".6" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#a5b4fc"/>
+    </linearGradient>
+    <linearGradient id="gEnv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#fde3cf"/>
+    </linearGradient>
+    <linearGradient id="gSeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <path id="spark" d="M0-11C1.8-3.3 3.3-1.8 11 0 3.3 1.8 1.8 3.3 0 11-1.8 3.3-3.3 1.8-11 0-3.3-1.8-1.8-3.3 0-11Z"/>
+  </defs>
+
+  <!-- dotted flight loop -->
+  <path d="M46 244C78 168 164 118 250 114c74-4 134 26 150 70 18 50-34 98-102 98-62 0-100-32-86-66 12-30 62-40 108-18" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 11"/>
+
+  <!-- wings behind envelope -->
+  <g filter="url(#wcFine)">
+    <path d="M196 154C144 122 84 116 30 132c26 16 44 40 56 72 32-2 66-14 102-36z" fill="url(#gWing)" stroke="#281950" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M244 154c52-32 112-38 166-22-26 16-44 40-56 72-32-2-66-14-102-36z" fill="url(#gWing)" stroke="#281950" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M66 150c22 8 44 22 62 44M92 140c24 10 44 24 60 44M120 134c22 10 40 24 56 44M374 150c-22 8-44 22-62 44M348 140c-24 10-44 24-60 44M320 134c-22 10-40 24-56 44" stroke="#281950" stroke-width="2.2" stroke-linecap="round" opacity=".48"/>
+  </g>
+
+  <!-- envelope -->
+  <g transform="rotate(-7 220 178)" filter="url(#wcFine)">
+    <rect x="138" y="128" width="164" height="108" rx="14" fill="url(#gEnv)" stroke="#281950" stroke-width="2.8"/>
+    <path d="M146 138l74 54 74-54" stroke="#281950" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M146 226l52-42M294 226l-52-42" stroke="#281950" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>
+    <path d="M154 134c42 8 88 8 132 0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+
+    <!-- wax seal -->
+    <circle cx="220" cy="180" r="27" fill="url(#gSeal)" stroke="#281950" stroke-width="2.6"/>
+    <circle cx="220" cy="180" r="20" stroke="#fff" stroke-opacity=".65" stroke-width="1.8" stroke-dasharray="2 4"/>
+    <path d="M220 165C223 174 226 177 235 180 226 183 223 186 220 195 217 186 214 183 205 180 214 177 217 174 220 165Z" fill="#fffaf0"/>
+    <path d="M202 196c12 10 26 10 38 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+  </g>
+
+  <!-- sparkles and clouds -->
+  <use href="#spark" transform="translate(376 68) scale(1.05)" fill="#fff"/>
+  <use href="#spark" transform="translate(60 88) scale(.7)" fill="#281950"/>
+  <use href="#spark" transform="translate(396 264) scale(.6)" fill="#281950"/>
+  <circle cx="94" cy="264" r="6" fill="#fff" stroke="#281950" stroke-width="2"/>
+  <circle cx="352" cy="250" r="4" fill="#f9a8d4" stroke="#281950" stroke-width="1.8"/>
+  <path d="M270 56c-12-2-18-12-12-20 2-10 15-12 21-5 7-8 22-4 22 8 11 0 12 14 1 17z" fill="#fff" opacity=".9"/>
+  <path d="M40 210c-10 0-14-10-5-15 2-9 14-11 20-5 6-7 20-3 19 8 9 0 10 12 1 12z" fill="#fff" opacity=".75"/>
+</svg>

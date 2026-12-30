@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">A watercolor cloud-whale carrying floating medicine bottles and capsules</title>
+  <desc id="desc">A dreamlike lavender and sky-blue whale floats on clouds, with pills, a tonic bottle and stars drifting up from its spout.</desc>
+  <defs>
+    <filter id="wc" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".3"/>
+    </filter>
+    <filter id="wcFine" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .045" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
+    <linearGradient id="gWhale" x1=".1" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset=".42" stop-color="#8ecdf6"/>
+      <stop offset=".78" stop-color="#b7a8f7"/>
+      <stop offset="1" stop-color="#e3d8fb"/>
+    </linearGradient>
+    <linearGradient id="gCloud" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f6f1ff"/>
+      <stop offset="1" stop-color="#e4dcf8"/>
+    </linearGradient>
+    <linearGradient id="gBottle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde2cf"/>
+      <stop offset="1" stop-color="#f5b6a0"/>
+    </linearGradient>
+    <linearGradient id="gCap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a7f3d0"/>
+      <stop offset="1" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <clipPath id="whaleClip">
+      <path d="M72 270c-8-72 58-126 154-126 92 0 148 44 176 108 20 48 8 96-54 112-64 16-176 14-224-8-34-16-48-46-52-86z"/>
+    </clipPath>
+    <path id="spark" d="M0-12C2-3.6 3.6-2 12 0 3.6 2 2 3.6 0 12-2 3.6-3.6 2-12 0-3.6-2-2-3.6 0-12Z"/>
+  </defs>
+
+  <!-- washes -->
+  <ellipse cx="288" cy="240" rx="250" ry="190" fill="#a5b4fc" opacity=".28" filter="url(#blur)"/>
+  <ellipse cx="430" cy="300" rx="150" ry="120" fill="#f9a8d4" opacity=".3" filter="url(#blur)"/>
+  <ellipse cx="120" cy="120" rx="130" ry="90" fill="#7dd3fc" opacity=".28" filter="url(#blur)"/>
+
+  <!-- distant stars -->
+  <use href="#spark" transform="translate(480 74) scale(1.05)" fill="#7c3aed"/>
+  <use href="#spark" transform="translate(88 86) scale(.65)" fill="#a02be4"/>
+  <use href="#spark" transform="translate(520 178) scale(.55)" fill="#fff"/>
+  <circle cx="446" cy="112" r="5" fill="#fff" stroke="#281950" stroke-width="1.6"/>
+  <circle cx="64" cy="190" r="4" fill="#f9a8d4" stroke="#281950" stroke-width="1.6"/>
+  <circle cx="340" cy="66" r="4" fill="#a7f3d0" stroke="#281950" stroke-width="1.6"/>
+
+  <!-- spout streams -->
+  <path d="M206 148C194 124 184 108 166 92M218 145c4-26 18-48 38-64" stroke="#281950" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M199 135c-8-14-14-26-24-36M232 123c8-14 17-25 29-34" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+
+  <!-- floating bottle above the spout -->
+  <g transform="translate(242 56) rotate(12)" filter="url(#wcFine)">
+    <rect x="-17" y="-18" width="34" height="44" rx="11" fill="url(#gBottle)" stroke="#281950" stroke-width="2.4"/>
+    <rect x="-8" y="-29" width="16" height="13" rx="4" fill="#fde2cf" stroke="#281950" stroke-width="2.2"/>
+    <rect x="-11" y="-38" width="22" height="9" rx="4" fill="#a5b4fc" stroke="#281950" stroke-width="2.2"/>
+    <path d="M0-4C1.6 2 3.5 3.8 9 5 3.5 6.2 1.6 8 0 14-1.6 8-3.5 6.2-9 5-3.5 3.8-1.6 2 0-4Z" fill="#fffaf0"/>
+  </g>
+
+  <!-- capsule left of spout -->
+  <g transform="translate(156 68) rotate(-28)" filter="url(#wcFine)">
+    <rect x="-34" y="-16" width="68" height="32" rx="16" fill="#f8f3ff" stroke="#281950" stroke-width="2.4"/>
+    <path d="M0-16h-18a16 16 0 0 0 0 32h18z" fill="url(#gCap)" stroke="#281950" stroke-width="2.4"/>
+    <path d="M8-7c6-2 11-2 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <!-- round tablet right -->
+  <g transform="translate(346 68) rotate(-12)" filter="url(#wcFine)">
+    <circle cx="0" cy="0" r="21" fill="#fde8d8" stroke="#281950" stroke-width="2.4"/>
+    <path d="M-13 0h26" stroke="#281950" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-8-9c5-3 11-3 16-1" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+  </g>
+
+  <!-- cloud base -->
+  <g filter="url(#wc)">
+    <path d="M74 356c-28 0-36-28-10-40-8-32 38-50 66-34 20-26 68-24 86 2 26-18 64-4 68 26 30-2 56 18 52 44-80 28-208 26-262 2z" fill="url(#gCloud)" stroke="#281950" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M372 370c-26 0-32-26-10-36-4-28 34-42 58-26 20-22 60-16 72 8 28-6 52 12 48 36-64 24-124 26-168 18z" fill="url(#gCloud)" stroke="#281950" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="140" cy="360" rx="64" ry="22" fill="#f9a8d4" opacity=".32"/>
+    <ellipse cx="430" cy="374" rx="54" ry="20" fill="#a5b4fc" opacity=".4"/>
+  </g>
+
+  <!-- whale tail behind body -->
+  <g filter="url(#wcFine)">
+    <path d="M414 282c38-8 66-44 72-88 28 22 38 58 20 90 28 8 52 30 58 60-36 8-76-6-102-28-18 6-36 6-52 2z" fill="url(#gWhale)" stroke="#281950" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M436 280c28-16 46-44 50-86M464 344c26-2 50-10 68-26" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <path d="M486 282c16 10 28 24 34 42M498 294c12-2 24-6 34-12" stroke="#281950" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+  </g>
+
+  <!-- whale body -->
+  <g filter="url(#wcFine)">
+    <path d="M72 270c-8-72 58-126 154-126 92 0 148 44 176 108 20 48 8 96-54 112-64 16-176 14-224-8-34-16-48-46-52-86z" fill="url(#gWhale)" stroke="#281950" stroke-width="3" stroke-linejoin="round"/>
+    <g clip-path="url(#whaleClip)">
+      <path d="M60 318c72 30 212 32 366 4v56H60z" fill="#fff6e8" opacity=".88"/>
+      <ellipse cx="172" cy="190" rx="80" ry="52" fill="#fff" opacity=".3"/>
+      <ellipse cx="330" cy="252" rx="74" ry="64" fill="#c4b5fd" opacity=".4"/>
+      <ellipse cx="122" cy="296" rx="64" ry="42" fill="#f9a8d4" opacity=".28"/>
+      <path d="M128 334c64 18 138 22 214 12M156 354c52 10 108 12 160 6" stroke="#281950" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+    </g>
+    <!-- eye + smile + cheek -->
+    <circle cx="146" cy="242" r="9" fill="#281950"/>
+    <circle cx="149" cy="239" r="3" fill="#fff"/>
+    <path d="M106 276c20 17 44 21 70 10" stroke="#281950" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M118 264c4 4 9 6 14 6" stroke="#281950" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="178" cy="274" rx="15" ry="9" fill="#f68fa0" opacity=".36"/>
+    <!-- little fin -->
+    <path d="M238 346c8 20 28 30 48 26-10-14-14-28-12-42z" fill="#a5b4fc" stroke="#281950" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- leaf sprig and stars near cloud -->
+  <g transform="translate(478 386) rotate(-24)" filter="url(#wcFine)">
+    <path d="M0 32C0 16 4 4 12-8" stroke="#281950" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M2 18C-12 14-20 4-18-6c12 2 18 10 20 24zM8 2C20-2 26-12 28-22 14-18 8-10 8 2z" fill="#a7f3d0" stroke="#281950" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <use href="#spark" transform="translate(56 244) scale(.62)" fill="#7c3aed"/>
+  <use href="#spark" transform="translate(474 230) scale(.5)" fill="#a02be4"/>
+  <path d="M56 410c32-12 66-10 96 4M344 414c28-10 58-8 86 4" stroke="#281950" stroke-opacity=".3" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9"/>
+</svg>
